@@ -1,0 +1,38 @@
+import { defineMessages } from '../define';
+
+export const pages = defineMessages({
+  ar: {
+    account: 'حسابي',
+    exams: 'امتحاناتي',
+    schedule: 'جدولي',
+    profile: 'ملف الإنجاز',
+    exam: 'الامتحان',
+    login: 'الدخول',
+    orders: 'طلباتي',
+    order: 'طلبك',
+    phone: 'رقم هاتفك',
+    practice: 'تدريب اليوم',
+    verify: 'أدخل الرمز',
+    certificateMissing: 'شهادة غير موجودة',
+    courseMissing: 'الكورس غير موجود',
+    plans: 'الباقات',
+    preview: 'المعاينة',
+  },
+  en: {
+    account: 'My account',
+    exams: 'My exams',
+    schedule: 'My schedule',
+    profile: 'Achievement profile',
+    exam: 'Exam',
+    login: 'Sign in',
+    orders: 'My orders',
+    order: 'Your order',
+    phone: 'Your phone number',
+    practice: "Today's practice",
+    verify: 'Enter the code',
+    certificateMissing: 'Certificate not found',
+    courseMissing: 'Course not found',
+    plans: 'Plans',
+    preview: 'Preview',
+  },
+});

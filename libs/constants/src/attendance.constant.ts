@@ -1,0 +1,1 @@
+export const ATTENDANCE_OPEN_BEFORE_MIN = 15;

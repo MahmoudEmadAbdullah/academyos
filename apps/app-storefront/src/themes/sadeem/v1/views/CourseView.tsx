@@ -1,0 +1,220 @@
+import { CrumbTrail } from '@/views/catalog/CategoryParts';
+import { CourseInstructors, CourseSchedule } from '@/views/course/InstructorParts';
+import Link from 'next/link';
+import { BuyBar } from '@/app/courses/buy-bar';
+import { ClaimCertificate } from '@/app/courses/claim-certificate';
+import { OfferList } from '@/app/courses/offer-list';
+import { OutlineList } from '@/app/courses/outline-list';
+import { FormattedText, excerpt } from '@/components/FormattedText';
+import { COURSES_SLUG, lessonHref } from '@/lib/routes';
+import type { CourseViewProps } from '@/views';
+import { CourseExams } from '@/views/course/CourseExams';
+import { CourseJoin, CourseJoinNote } from '@/views/course/CourseJoin';
+import { Constellation, Media, Seal } from '../widgets/_art';
+import { Eyebrow, Play } from '../widgets/_shared';
+import { SaleCountdown } from '@/components/SaleCountdown';
+import { Stars } from '@/views/course/ReviewParts';
+import { AdwaaReviews } from './_reviews';
+
+export function CourseView(props: CourseViewProps) {
+  const { m, f, course, locked, access, store, fromPrice, progress, percent, started, resume, preview, duration, lessonsCount } = props;
+  const finished = Boolean(progress?.completion.finished);
+
+  return (
+    <div className="sdm-course">
+      <header className="sdm-chero">
+        <div className="sdm-chero__art" aria-hidden="true">
+          <Media src={course.cover} alt="" seed={`course-${course.title}`} width={1600} height={760} priority sizes="100vw" />
+        </div>
+        <div className="sdm-container sdm-chero__inner">
+          <div className="sdm-chero__copy">
+            <nav className="sdm-chero__crumbs" aria-label={m.common.breadcrumb}>
+              <Link href={COURSES_SLUG}>{m.common.courses}</Link>
+              <span aria-hidden="true">/</span>
+              <CrumbTrail crumbs={props.crumbs} separator={<span aria-hidden="true">/</span>} />
+              <span>{course.title}</span>
+            </nav>
+
+            <Eyebrow>{props.paid ? m.course.eyebrowPaid : m.course.eyebrowFree}</Eyebrow>
+            <h1 className="sdm-chero__title">{course.title}</h1>
+            {course.description ? <p className="sdm-chero__desc">{excerpt(course.description)}</p> : null}
+
+            <ul className="sdm-chero__facts">
+              <li>
+                <b>{m.common.lessons(lessonsCount)}</b>
+              </li>
+              {duration ? <li>{duration}</li> : null}
+              {course.certificate ? <li>{m.course.certificate}</li> : null}
+              {course.rating.average !== null ? (
+                <li className="sdm-chero__rating">
+                  <a href="#reviews">
+                    <Stars value={course.rating.average} m={m} size="sm" />
+                    <b>{f.number(course.rating.average)}</b>
+                    <span>{m.reviews.count(course.rating.count)}</span>
+                  </a>
+                </li>
+              ) : null}
+            </ul>
+          </div>
+
+        </div>
+      </header>
+
+      <div className="sdm-container sdm-course__grid">
+        <aside className="sdm-ticket" aria-label={m.course.enrollLabel}>
+          {!locked ? (
+            <>
+              {progress && progress.completion.total > 0 && started ? (
+                <div className="sdm-ticket__progress">
+                  <p className="sdm-ticket__percent">
+                    <b>{m.common.percent(percent)}</b>
+                    <span>
+                      {finished
+                        ? m.course.finishedPlain
+                        : m.course.completedOfLabel(progress.completion.completed, m.common.lessons(progress.completion.total))}
+                    </span>
+                  </p>
+                  <Constellation
+                    total={progress.completion.total}
+                    done={progress.completion.completed}
+                    height={70}
+                    label={m.course.completedOfLabel(progress.completion.completed, m.common.lessons(progress.completion.total))}
+                  />
+                </div>
+              ) : (
+                <p className="sdm-ticket__lead">{props.paid ? m.course.availableToYou : m.course.freeForAll}</p>
+              )}
+
+              {resume ? (
+                <Link href={lessonHref(course.slug, resume._id)} className="sdm-btn sdm-btn--primary sdm-ticket__cta">
+                  <Play />
+                  {started ? (finished ? m.course.review : m.course.resume) : m.course.start}
+                </Link>
+              ) : null}
+
+              {access?.allowed ? (
+                <p className="sdm-ticket__note" role="status">
+                  {props.joinedGroup ? m.course.joined(props.joinedGroup) : ''}
+                  {m.course.available(access.endsAt ? f.date(access.endsAt) : null)}
+                </p>
+              ) : null}
+            </>
+          ) : (
+            <>
+              {fromPrice ? (
+                <div className="sdm-ticket__pricing" data-sale={props.fromSale ? '' : undefined}>
+                  {props.fromSale ? <p className="sc-sale-badge">{m.sale.badge}</p> : null}
+                  <p className="sdm-ticket__price">
+                    <span>{m.course.from}</span>
+                    <b>{fromPrice}</b>
+                  </p>
+                  {props.fromSale ? (
+                    <>
+                      <p className="sc-sale-was">
+                        <span>{m.sale.was}</span> <s>{props.fromSale.was}</s>
+                      </p>
+                      <SaleCountdown endsAt={props.fromSale.endsAt} />
+                    </>
+                  ) : null}
+                </div>
+              ) : (
+                <p className="sdm-ticket__lead">{m.course.joinByCode}</p>
+              )}
+              <a href="#plans" className="sdm-btn sdm-btn--primary sdm-ticket__cta">
+                {fromPrice ? m.course.showPlans : m.course.howToJoin}
+              </a>
+              {preview ? (
+                <Link href={lessonHref(course.slug, preview._id)} className="sdm-btn sdm-btn--ghost sdm-ticket__cta">
+                  <span className="sdm-btn__play">
+                    <Play size={12} />
+                  </span>
+                  {m.course.tryFree}
+                </Link>
+              ) : null}
+            </>
+          )}
+
+          <ul className="sdm-ticket__list">
+            <li>
+              <span>{m.course.lessonsLabel}</span>
+              <b>{f.number(lessonsCount)}</b>
+            </li>
+            {duration ? (
+              <li>
+                <span>{m.course.durationLabel}</span>
+                <b>{duration}</b>
+              </li>
+            ) : null}
+            {course.certificate ? (
+              <li>
+                <span>{m.course.certificateLabel}</span>
+                <b className="sdm-ticket__seal">
+                  <Seal size={18} />
+                  {m.course.onCompletion}
+                </b>
+              </li>
+            ) : null}
+          </ul>
+        </aside>
+
+        <div className="sdm-course__main">
+          {course.description ? (
+            <section className="sdm-course__about" aria-labelledby="about-title">
+              <h2 id="about-title">{m.course.about}</h2>
+              <FormattedText text={course.description} className="sdm-prose" />
+            </section>
+          ) : null}
+
+          <CourseInstructors instructors={props.instructors} m={m} />
+
+          <CourseSchedule slots={props.schedule} m={m} locale={props.locale} />
+
+          <CourseExams exams={props.exams} m={m} />
+
+          {props.certificate ? (
+            <ClaimCertificate courseSlug={course.slug} issuedCode={props.certificate.issuedCode} defaultNameAr={props.certificate.defaultNameAr} />
+          ) : null}
+
+          {locked ? (
+            <section id="plans" className="sc-pricing sdm-course__plans" aria-labelledby="plans-title">
+              {store ? (
+                <>
+                  <header className="sc-pricing__head">
+                    <h2 id="plans-title">{store.offers.length > 1 ? m.course.pickPlan : m.course.subscribe}</h2>
+                    <p>{m.course.payOnce}</p>
+                  </header>
+                  <OfferList
+                    offers={store.offers}
+                    currency={store.currency}
+                    courseSlug={course.slug}
+                    lessons={lessonsCount}
+                    certificate={course.certificate}
+                  />
+                  <CourseJoinNote m={m} signedIn={props.signedIn} here={props.here} joinError={props.joinError} />
+                </>
+              ) : (
+                <CourseJoin m={m} signedIn={props.signedIn} here={props.here} joinError={props.joinError} />
+              )}
+            </section>
+          ) : null}
+
+          <section className="sc-course__outline" aria-labelledby="outline-title">
+            <header className="sc-course__outline-head">
+              <h2 id="outline-title">{m.course.outline}</h2>
+              <p>
+                {m.common.lessons(lessonsCount)}
+                {duration ? `${m.common.sep}${duration}` : ''}
+                {locked && preview ? `${m.common.sep}${m.course.previewHint}` : ''}
+              </p>
+            </header>
+            <OutlineList nodes={props.outline} courseSlug={course.slug} completed={props.doneIds} locked={locked} />
+          </section>
+
+          <AdwaaReviews {...props} />
+        </div>
+      </div>
+
+      {locked && fromPrice ? <BuyBar from={fromPrice} target="plans" /> : null}
+    </div>
+  );
+}

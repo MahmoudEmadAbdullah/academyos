@@ -1,0 +1,111 @@
+import { defineMessages } from '../define';
+import { formatFor } from '../format';
+import type { EnumKey, PracticeReason } from '@academyos/enums';
+
+const ar = formatFor('ar').number;
+const en = formatFor('en').number;
+
+type Reason = EnumKey<typeof PracticeReason>;
+
+export const practice = defineMessages({
+  ar: {
+    title: 'تدريب اليوم',
+    back: 'حسابي',
+    loadFailed: 'تعذّر تحميل التدريب. يُرجى تحديث الصفحة.',
+    noneTitle: 'لا يوجد تدريب متاح بعد',
+    noneText: 'يظهر التدريب اليومي هنا عندما يتيحه المدرّس لأحد كورساتك.',
+    noneLong: 'لا يوجد تدريب متاح بعد. يظهر التدريب اليومي هنا عندما يتيحه المدرّس لأحد كورساتك.',
+    browse: 'تصفّح الكورسات',
+    startStreak: 'ابدأ سلسلتك',
+    lastWeek: 'آخر سبعة أيام',
+    dayDone: 'تمّ التدريب',
+    dayMissed: 'لا تدريب',
+    ready: 'جاهز',
+    waiting: 'تدريبك لهذا اليوم بانتظارك',
+    due: (n: number) => `${ar(n)} من الأسئلة حان وقت مراجعتها، ومعها أسئلة جديدة من الأبواب التي تحتاج إلى تقوية.`,
+    pitch: 'أسئلة قصيرة مختارة لك، مع الإجابة والشرح فور كل سؤال.',
+    start: 'ابدأ التدريب',
+    level: 'مستواك',
+    answers: 'إجابات',
+    accuracy: 'نسبة الصواب',
+    mastered: 'أتقنتها',
+    topics: 'مستواك في الأبواب',
+    topicsHint: 'يظهر مستواك في كل باب بعد عدّة إجابات.',
+    streak: (current: number, best: number) => {
+      const days = current === 1 ? 'يوم' : current === 2 ? 'يومان' : current <= 10 ? 'أيام' : 'يومًا';
+      return `${ar(current)} ${days} متتالية${best > current ? `، أفضل سلسلة ${ar(best)}` : ''}`;
+    },
+    streakPitch: 'خمس دقائق يوميًّا تُبقي ما تعلّمته حاضرًا.',
+    reason: {
+      MISTAKE: 'أخطأت فيه سابقًا',
+      REVIEW: 'مراجعة',
+      WEAK_TOPIC: 'من باب تحتاج إلى تقويته',
+      NEW: 'سؤال جديد',
+    } as Record<Reason, string>,
+    progress: 'تقدّم التدريب',
+    questionOf: (n: number, total: number) => `السؤال ${ar(n)} من ${ar(total)}`,
+    right: 'إجابة صحيحة',
+    wrong: 'إجابة غير صحيحة',
+    showResult: 'عرض النتيجة',
+    next: 'السؤال التالي',
+    true: 'صح',
+    false: 'خطأ',
+    letters: 'أبجدهو',
+    resultTitle: (percent: number) =>
+      percent === 100 ? 'ممتاز — إجابات كلها صحيحة' : percent >= 70 ? 'أحسنت' : percent >= 40 ? 'بداية جيّدة' : 'لا بأس — الخطأ جزء من التعلّم',
+    correctOf: (correct: number, total: number) => `${ar(correct)} من ${ar(total)} صحيحة`,
+    doneStreak: (days: number) => `أتممت تدريب اليوم — سلسلتك الآن ${ar(days)} أيام متتالية.`,
+    doneFirst: 'أتممت تدريب اليوم. عُد غدًا لتبدأ سلسلتك.',
+    spacing: 'الأسئلة التي أخطأت فيها ستعود إليك غدًا، والتي أصبت فيها بعد أيام.',
+    diff: (mine: string, right: string) => `إجابتك: ${mine} · الصحيحة: ${right}`,
+  },
+  en: {
+    title: "Today's practice",
+    back: 'My account',
+    loadFailed: 'Could not load the practice. Please refresh the page.',
+    noneTitle: 'No practice available yet',
+    noneText: 'Daily practice appears here when the instructor enables it for one of your courses.',
+    noneLong: 'No practice available yet. Daily practice appears here when the instructor enables it for one of your courses.',
+    browse: 'Browse courses',
+    startStreak: 'Start your streak',
+    lastWeek: 'Last seven days',
+    dayDone: 'Practiced',
+    dayMissed: 'No practice',
+    ready: 'Ready',
+    waiting: "Today's practice is waiting for you",
+    due: (n: number) => `${en(n)} ${n === 1 ? 'question is' : 'questions are'} due for review, along with new questions from topics that need strengthening.`,
+    pitch: 'Short questions picked for you, with the answer and explanation right after each one.',
+    start: 'Start practice',
+    level: 'Your level',
+    answers: 'Answers',
+    accuracy: 'Accuracy',
+    mastered: 'Mastered',
+    topics: 'Your level by topic',
+    topicsHint: 'Your level in each topic appears after a few answers.',
+    streak: (current: number, best: number) =>
+      `${en(current)}-day streak${best > current ? ` · best streak ${en(best)}` : ''}`,
+    streakPitch: 'Five minutes a day keeps what you learned fresh.',
+    reason: {
+      MISTAKE: 'You got this wrong before',
+      REVIEW: 'Review',
+      WEAK_TOPIC: 'From a topic to strengthen',
+      NEW: 'New question',
+    } as Record<Reason, string>,
+    progress: 'Practice progress',
+    questionOf: (n: number, total: number) => `Question ${en(n)} of ${en(total)}`,
+    right: 'Correct answer',
+    wrong: 'Incorrect answer',
+    showResult: 'Show result',
+    next: 'Next question',
+    true: 'True',
+    false: 'False',
+    letters: 'ABCDE',
+    resultTitle: (percent: number) =>
+      percent === 100 ? 'Excellent — all answers correct' : percent >= 70 ? 'Well done' : percent >= 40 ? 'A good start' : "That's okay — mistakes are part of learning",
+    correctOf: (correct: number, total: number) => `${en(correct)} of ${en(total)} correct`,
+    doneStreak: (days: number) => `You finished today's practice — your streak is now ${en(days)} days.`,
+    doneFirst: "You finished today's practice. Come back tomorrow to start your streak.",
+    spacing: 'Questions you missed will come back tomorrow, and the ones you got right in a few days.',
+    diff: (mine: string, right: string) => `Your answer: ${mine} · Correct: ${right}`,
+  },
+});

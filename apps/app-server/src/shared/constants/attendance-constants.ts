@@ -1,0 +1,6 @@
+export const ATTENDANCE_GRACE_MIN = 10;
+export const ATTENDANCE_CODE_WINDOW_SEC = 20;
+export const ATTENDANCE_CLOSE_LOOKBACK_MS = 48 * 3_600_000;
+export const ATTENDANCE_ROSTER_MAX = 2000;
+export const ATTENDANCE_PAGE_PATH = '/attend';
+

@@ -1,0 +1,11 @@
+import type { Metadata } from "next";
+
+import { UsersView } from "../_components/users-view";
+
+export const metadata: Metadata = {
+  title: "المستخدمون الداخليون",
+};
+
+export default function InternalUsersPage() {
+  return <UsersView internalOnly />;
+}

@@ -1,0 +1,14 @@
+export const ASSISTANT_MESSAGE_MAX_LENGTH = 2000;
+
+export const ATLAS_BLOCKED = 'ATLAS_BLOCKED';
+
+export const ATLAS_RUN_RETENTION_SEC = 60 * 60;
+export const ATLAS_RUN_HEARTBEAT_MS = 10_000;
+export const ATLAS_RUN_LEASE_SEC = 30;
+export const ATLAS_RUN_PING_MS = 15_000;
+export const ATLAS_RUN_TOKEN_FLUSH_MS = 50;
+export const ATLAS_RUN_IDEMPOTENCY_SEC = 10 * 60;
+export const ATLAS_RUN_IDEMPOTENCY_KEY_PATTERN = /^[A-Za-z0-9_-]{8,128}$/;
+export const ATLAS_RUN_FOLLOWERS_PER_USER = 5;
+export const ATLAS_RUN_SHUTDOWN_DRAIN_MS = 90_000;
+

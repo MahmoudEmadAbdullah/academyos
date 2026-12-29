@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FF4D5E"/>
+      <stop offset="1" stop-color="#C8102E"/>
+    </linearGradient>
+    <linearGradient id="screen" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#FFE9EC"/>
+    </linearGradient>
+    <linearGradient id="coin" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFD66B"/>
+      <stop offset="1" stop-color="#F5A300"/>
+    </linearGradient>
+  </defs>
+  <rect width="256" height="256" rx="56" fill="url(#bg)"/>
+  <circle cx="214" cy="40" r="70" fill="#fff" opacity=".08"/>
+  <rect x="70" y="34" width="104" height="188" rx="22" fill="#1B1F2A"/>
+  <rect x="78" y="46" width="88" height="164" rx="15" fill="url(#screen)"/>
+  <rect x="108" y="40" width="28" height="5" rx="2.5" fill="#3A4050"/>
+  <rect x="90" y="96" width="64" height="46" rx="10" fill="#C8102E"/>
+  <path d="M90 108c0-6 5-11 11-11h43l-6-10c-2-3-6-4-9-2L90 104z" fill="#8E0B21"/>
+  <rect x="128" y="111" width="30" height="18" rx="6" fill="#FF6B7A"/>
+  <circle cx="139" cy="120" r="3.5" fill="#fff"/>
+  <rect x="92" y="158" width="44" height="7" rx="3.5" fill="#E4B5BC"/>
+  <rect x="92" y="171" width="60" height="7" rx="3.5" fill="#F1D3D8"/>
+  <circle cx="184" cy="168" r="30" fill="url(#coin)" stroke="#fff" stroke-width="5"/>
+  <text x="184" y="178" text-anchor="middle" font-family="Arial, sans-serif" font-size="28" font-weight="700" fill="#7A4A00">£</text>
+  <path d="M40 120h22m0 0-8-8m8 8-8 8" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none" opacity=".9"/>
+</svg>

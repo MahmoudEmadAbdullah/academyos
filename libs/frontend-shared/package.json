@@ -1,0 +1,34 @@
+{
+  "name": "@academyos/frontend-shared",
+  "version": "0.0.0",
+  "private": true,
+  "license": "UNLICENSED",
+  "type": "module",
+  "exports": {
+    "./components/custom/*": "./src/components/custom/*.tsx",
+    "./components/layout/*": "./src/components/layout/*.tsx",
+    "./components/providers/components/*": "./src/components/providers/components/*.tsx",
+    "./components/ui/*": "./src/components/ui/*.tsx",
+    "./hooks/core/*": "./src/hooks/core/*.ts",
+    "./i18n/*": "./src/i18n/*.ts",
+    "./lib/*": "./src/lib/*.ts",
+    "./lib/types/*": "./src/lib/types/*.ts",
+    "./lib/utils/*": "./src/lib/utils/*.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@base-ui/react": "^1.8.0",
+    "@easy-edu/icons": "^0.3.1",
+    "class-variance-authority": "^0.7.1",
+    "cn": "^0.3.0",
+    "next": "16.3.6",
+    "next-intl": "^4.14.5",
+    "react": "19.3.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.1.9",
+    "@types/node": "^22.18.7"
+  }
+}

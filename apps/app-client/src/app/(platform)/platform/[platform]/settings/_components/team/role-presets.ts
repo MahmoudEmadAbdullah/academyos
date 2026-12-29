@@ -1,0 +1,28 @@
+import type { PlatformAction } from "@/lib/types/platforms";
+
+export type RolePreset = "grader" | "accountant" | "sales" | "content" | "students" | "manager";
+
+const MANAGER_EXCLUDED: PlatformAction[] = ["PLATFORM_MEMBERS_WRITE", "PLATFORM_PAYMENTS_WRITE", "PLATFORM_DOMAINS_WRITE", "PLATFORM_WHATSAPP_WRITE"];
+
+export const ROLE_PRESETS: Record<RolePreset, (all: PlatformAction[]) => PlatformAction[]> = {
+  grader: () => ["PLATFORM_EXAMS_READ", "PLATFORM_EXAMS_GRADE", "PLATFORM_EXAMS_SCAN", "PLATFORM_STUDENTS_READ"],
+  accountant: () => ["PLATFORM_PAYMENTS_READ", "PLATFORM_PAYMENTS_REVIEW", "PLATFORM_OFFERS_READ", "PLATFORM_STUDENTS_READ"],
+  sales: () => ["PLATFORM_OFFERS_READ", "PLATFORM_OFFERS_WRITE", "PLATFORM_PAYMENTS_READ", "PLATFORM_REVIEWS_READ", "PLATFORM_REVIEWS_MODERATE", "PLATFORM_COURSES_READ"],
+  content: () => [
+    "PLATFORM_COURSES_READ",
+    "PLATFORM_COURSES_WRITE",
+    "PLATFORM_MEDIA_READ",
+    "PLATFORM_MEDIA_WRITE",
+    "PLATFORM_EXAMS_READ",
+    "PLATFORM_EXAMS_WRITE",
+    "PLATFORM_SCHEDULE_READ",
+    "PLATFORM_SCHEDULE_WRITE",
+    "PLATFORM_REVIEWS_READ",
+    "PLATFORM_BLOG_READ",
+    "PLATFORM_BLOG_WRITE",
+  ],
+  students: () => ["PLATFORM_STUDENTS_READ", "PLATFORM_STUDENTS_WRITE", "PLATFORM_COURSES_READ", "PLATFORM_SCHEDULE_READ", "PLATFORM_ATTENDANCE_READ", "PLATFORM_ATTENDANCE_EDIT"],
+  manager: (all) => all.filter((action) => !MANAGER_EXCLUDED.includes(action)),
+};
+
+export const PRESET_KEYS = Object.keys(ROLE_PRESETS) as RolePreset[];

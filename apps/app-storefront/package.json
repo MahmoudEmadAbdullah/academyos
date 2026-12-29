@@ -1,0 +1,37 @@
+{
+  "name": "@academyos/app-storefront",
+  "version": "0.1.0",
+  "private": true,
+  "license": "UNLICENSED",
+  "description": "واجهة المنصات العامة — كل الثيمات جوّاه كـ registry بنسخ",
+  "scripts": {
+    "dev": "next dev -p 3100",
+    "prebuild": "node scripts/check-theme-views.mjs && node scripts/check-i18n.mjs",
+    "build": "next build",
+    "start": "next start -p 3100",
+    "lint": "eslint .",
+    "typecheck": "next typegen && tsc --noEmit",
+    "theme:new": "node scripts/new-theme.mjs",
+    "harness": "node tools/preview-harness/serve.mjs",
+    "themes:check": "node scripts/check-theme-views.mjs",
+    "i18n:check": "node scripts/check-i18n.mjs"
+  },
+  "dependencies": {
+    "@academyos/constants": "*",
+    "@academyos/enums": "*",
+    "@academyos/preview-bridge": "*",
+    "hls.js": "^1.7.3",
+    "next": "16.3.6",
+    "pdfjs-dist": "^6.4.299",
+    "react": "19.3.0",
+    "react-dom": "19.3.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.18.7",
+    "@types/react": "^19.1.9",
+    "@types/react-dom": "^19.1.9",
+    "eslint": "^9.18.0",
+    "eslint-config-next": "16.3.6",
+    "typescript": "^5.7.3"
+  }
+}

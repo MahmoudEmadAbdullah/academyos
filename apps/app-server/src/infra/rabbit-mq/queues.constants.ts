@@ -1,0 +1,16 @@
+export const QUEUES = {
+  SEND_PHONE_OTP: 'send-phone-otp',
+  SEND_EMAIL_OTP: 'send-email-otp',
+  SEND_EMAIL_NOTICE: 'send-email-notice',
+  PAYMENT_GATEWAY_EVENT: 'payment.gateway-event',
+  BILLING_PAYMENT_EVENT: 'billing.payment-event',
+  MEDIA_PROCESS_IMAGE: 'media.process-image',
+  MEDIA_TRANSCODE_VIDEO: 'media.transcode-video',
+  PLATFORM_DOMAIN_VERIFIED: 'platform-domain.verified',
+  BUSINESS_EVENTS: 'events.business',
+  EXAM_GRADE_ESSAYS: 'exams.grade-essays',
+  EXAM_PAPER_SCAN: 'exams.paper-scan',
+  EXAM_PAPER_GRADE: 'exams.paper-grade',
+  NOTIFICATIONS_DISPATCH: 'notifications.dispatch',
+  COMMUNITY_MODERATION: 'community.moderation',
+} as const;

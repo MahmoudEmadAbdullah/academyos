@@ -1,0 +1,36 @@
+import { defineMessages } from '../define';
+
+export const system = defineMessages({
+  ar: {
+    errorTitle: 'حدث خطأ غير متوقّع',
+    errorText: 'يُرجى تحديث الصفحة.',
+    retry: 'إعادة المحاولة',
+    notFoundTitle: 'الصفحة غير موجودة',
+    notFoundText: 'الرابط الذي فتحته غير موجود، أو المنصّة غير متاحة حاليًّا.',
+    previewMode: 'وضع المعاينة — ما تراه لم يُنشر بعد',
+    previewExit: 'إنهاء المعاينة',
+    previewEnded: 'انتهت مدة المعاينة — تُعرض الآن النسخة المنشورة',
+    previewDismiss: 'حسنًا',
+    loading: 'جارٍ التحميل…',
+    previewExpiredTitle: 'انتهت صلاحية المعاينة',
+    previewExpiredText: 'رابط المعاينة صالح لفترة قصيرة. عُد إلى المحرّر واطلب معاينة جديدة.',
+    colorMode: 'التبديل بين الوضع الداكن والفاتح',
+    colorModeTitle: 'الوضع الداكن / الفاتح',
+  },
+  en: {
+    errorTitle: 'Something went wrong',
+    errorText: 'Please refresh the page.',
+    retry: 'Try again',
+    notFoundTitle: 'Page not found',
+    notFoundText: 'The link you opened does not exist, or the platform is not available right now.',
+    previewMode: 'Preview mode — what you see is not published yet',
+    previewExit: 'Exit preview',
+    previewEnded: 'The preview time is over — you are now seeing the published version',
+    previewDismiss: 'OK',
+    loading: 'Loading…',
+    previewExpiredTitle: 'The preview has expired',
+    previewExpiredText: 'Preview links are valid for a short time. Go back to the editor and request a new preview.',
+    colorMode: 'Switch between dark and light mode',
+    colorModeTitle: 'Dark / light mode',
+  },
+});
