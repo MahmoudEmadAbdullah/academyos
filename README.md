@@ -62,6 +62,10 @@ The interface is available in Arabic (RTL) and English (LTR).
 | ![Course page on a tenant storefront](.github/assets/course.png) | ![Published theme preview on desktop and mobile](.github/assets/themes.png) |
 | **Class schedule** | **App marketplace** |
 | ![Weekly class schedule by room and teacher](.github/assets/schedule.png) | ![Payment, messaging and live class integrations](.github/assets/apps.png) |
+| **AI assistant (dark mode)** | **Weekly AI insights** |
+| ![AI assistant answering a question with live academy metrics](.github/assets/ai-assistant.png) | ![Weekly analysis with a health score, notes and recommendations](.github/assets/weekly-insights.png) |
+| **Community** | **Sign in** |
+| ![Community feed for academy owners](.github/assets/community.png) | ![Dashboard sign-in page](.github/assets/login.png) |
 
 ## Features
 
