@@ -21,6 +21,7 @@ Every academy gets its own storefront, domain, theme, students and payment accou
 ## Contents
 
 - [Overview](#overview)
+- [Screenshots](#screenshots)
 - [Features](#features)
 - [Architecture](#architecture)
 - [Engineering highlights](#engineering-highlights)
@@ -47,6 +48,20 @@ The platform has four audiences, each with its own application:
 | Visitors | `app-landing` | Learn about the product and sign up |
 
 The interface is available in Arabic (RTL) and English (LTR).
+
+## Screenshots
+
+**Theme builder with live preview**
+
+![Theme builder with the section list beside a live storefront preview](.github/assets/theme-builder.png)
+
+| Academy dashboard | Mobile preview in the builder |
+|---|---|
+| ![Academy dashboard with activity, today's sessions and quick actions](.github/assets/dashboard.png) | ![Theme builder previewing the storefront at mobile width](.github/assets/theme-builder-mobile.png) |
+| **Student storefront** | **Theme library** |
+| ![Course page on a tenant storefront](.github/assets/course.png) | ![Published theme preview on desktop and mobile](.github/assets/themes.png) |
+| **Class schedule** | **App marketplace** |
+| ![Weekly class schedule by room and teacher](.github/assets/schedule.png) | ![Payment, messaging and live class integrations](.github/assets/apps.png) |
 
 ## Features
 
