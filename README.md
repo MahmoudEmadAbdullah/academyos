@@ -66,6 +66,8 @@ The interface is available in Arabic (RTL) and English (LTR).
 | ![AI assistant answering a question with live academy metrics](.github/assets/ai-assistant.png) | ![Weekly analysis with a health score, notes and recommendations](.github/assets/weekly-insights.png) |
 | **Community** | **Sign in** |
 | ![Community feed for academy owners](.github/assets/community.png) | ![Dashboard sign-in page](.github/assets/login.png) |
+| **Platform administration** | **AI usage across tenants** |
+| ![Admin overview with growth metrics and subscription plans](.github/assets/admin-overview.png) | ![Token usage by day, model and academy](.github/assets/admin-ai-usage.png) |
 
 ## Features
 
