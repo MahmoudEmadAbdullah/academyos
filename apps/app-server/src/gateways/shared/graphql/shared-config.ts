@@ -1,4 +1,4 @@
-import { ApolloDriver } from '@nestjs/apollo';
+import { ApolloDriver, type ApolloDriverConfig } from '@nestjs/apollo';
 import { ApolloServerPluginLandingPageLocalDefault } from '@apollo/server/plugin/landingPage/default';
 import { formatGatewayError } from './format-error';
 
@@ -7,7 +7,7 @@ const IS_PRODUCTION = process.env.NODE_ENV === 'production';
 export const EXPOSE_SCHEMA =
   !IS_PRODUCTION || process.env.GRAPHQL_INTROSPECTION === 'true';
 
-export const sharedGraphqlConfig = {
+export const sharedGraphqlConfig: ApolloDriverConfig = {
   driver: ApolloDriver,
   sortSchema: true,
   introspection: EXPOSE_SCHEMA,
@@ -16,4 +16,4 @@ export const sharedGraphqlConfig = {
   plugins: EXPOSE_SCHEMA
     ? [ApolloServerPluginLandingPageLocalDefault({ embed: true })]
     : [],
-} as const;
+};

@@ -22,7 +22,7 @@ export class ActivateDefaultThemeService {
         themeVersion: String(version._id),
       });
     } catch (error) {
-      this.logger.warn(`تعذّر تفعيل القالب الافتراضي للمنصة ${platformId}: ${error.message}`);
+      this.logger.warn(`تعذّر تفعيل القالب الافتراضي للمنصة ${platformId}: ${(error as Error).message}`);
       return null;
     }
   }

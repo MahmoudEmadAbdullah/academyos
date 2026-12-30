@@ -12,7 +12,7 @@ export class CheckSubdomainQuery {
       const normalized = await this.checkSubdomainAvailabilityService.execute(subdomain);
       return { success: true, message: 'الاسم متاح', subdomain: normalized, available: true };
     } catch (error) {
-      return { success: true, message: error.message ?? 'الاسم غير متاح', subdomain: subdomain.trim().toLowerCase(), available: false };
+      return { success: true, message: (error as Error).message ?? 'الاسم غير متاح', subdomain: subdomain.trim().toLowerCase(), available: false };
     }
   }
 }

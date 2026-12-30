@@ -46,7 +46,7 @@ export class RabbitMqQueueManager {
       return plain;
     } catch (err) {
       this.logger.error(
-        `❌ Failed to assert queue [${queueName}]: ${err.message}`,
+        `❌ Failed to assert queue [${queueName}]: ${(err as Error).message}`,
       );
       throw err;
     }

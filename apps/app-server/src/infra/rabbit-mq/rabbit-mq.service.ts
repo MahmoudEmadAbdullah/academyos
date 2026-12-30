@@ -64,7 +64,7 @@ export class RabbitMqService implements OnModuleInit, OnModuleDestroy {
       return true;
     } catch (error) {
       this.logger.error(
-        `❌ Failed to send message to [${queueName}]: ${error.message}`,
+        `❌ Failed to send message to [${queueName}]: ${(error as Error).message}`,
       );
       return false;
     }

@@ -64,7 +64,7 @@ export class RabbitMqChannelManager extends EventEmitter {
 
       this.emit('channel.recreated', this.channel);
     } catch (err) {
-      this.logger.error(`❌ Failed to recreate channel: ${err.message}`);
+      this.logger.error(`❌ Failed to recreate channel: ${(err as Error).message}`);
     } finally {
       this.isRecreating = false;
     }
